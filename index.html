@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلتنا بين النجوم والكواكب ✨</title>
+    <!-- خط القاهرة العربي الأنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* =========================================================
+           1. الإعدادات العامة وخلفية الكون العميق
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #141c33 0%, #090d1a 45%, #03050a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* كانفاس النجوم المتعددة الطبقات */
+        #starfieldCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* سحب السديم الكوني في الخلفية */
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.24;
+            pointer-events: none;
+            z-index: 0;
+            animation: nebulaDrift 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebulaDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -20px) scale(1.1); }
+        }
+
+        /* الشهب العابرة */
+        .shooting-star {
+            position: fixed;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(165,180,252,0.5) 35%, rgba(255,255,255,0) 100%);
+            border-radius: 999px;
+            transform: rotate(-35deg);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            animation: shoot 7s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+            8% { opacity: 1; }
+            28% { transform: translate(-720px, 500px) rotate(-35deg); opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* تأثير الزجاج الداكن (Glassmorphism) */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* أنيميشن الطفو الناعم للكواكب */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* تأثير Warp-Speed للانتقال من شاشة الدخول */
+        .warp-out {
+            opacity: 0;
+            transform: scale(1.65);
+            filter: blur(6px);
+            pointer-events: none;
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+        }
+
+        .space-enter {
+            animation: spaceReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes spaceReveal {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* مؤشر الموجات الصوتية (Equalizer) */
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 16px;
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #f472b6, #a5b4fc);
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+        .is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+        .is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+        .is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+        .is-playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite 0.1s; }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        /* =========================================================
+           2. التصميم الواقعي الفائق للقمر والكواكب الثمانية
+           ========================================================= */
+        .planet-interactive {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.45s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .planet-interactive:hover {
+            transform: scale(1.1);
+            filter: brightness(1.08);
+        }
+
+        .planet-sphere {
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ظل الليل الواقعي (Terminator Shadow) مشترك لكل الكواكب */
+        .terminator {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 28% 28%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, rgba(2,6,23,0.52) 72%, rgba(0,0,0,0.88) 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* --- القمر (Moon) --- */
+        .planet-moon {
+            width: 148px;
+            height: 148px;
+            background:
+                radial-gradient(circle at 28% 32%, rgba(100,116,139,0.32) 0%, transparent 18%),
+                radial-gradient(circle at 68% 62%, rgba(71,85,105,0.35) 0%, transparent 24%),
+                radial-gradient(circle at 52% 24%, rgba(148,163,184,0.28) 0%, transparent 15%),
+                radial-gradient(circle at 30% 25%, #fffef5 0%, #e5e7eb 35%, #cbd5e1 62%, #64748b 88%, #1e293b 100%);
+            box-shadow:
+                0 0 65px rgba(255, 250, 224, 0.42),
+                0 0 25px rgba(226, 232, 240, 0.35),
+                inset -22px -18px 36px rgba(15, 23, 42, 0.65),
+                inset 8px 8px 20px rgba(255, 255, 255, 0.65);
+        }
+
+        /* --- 1. عطارد (Mercury) --- */
+        .planet-mercury {
+            width: 78px;
+            height: 78px;
+            background:
+                radial-gradient(circle at 25% 40%, rgba(68,64,60,0.55) 0%, transparent 16%),
+                radial-gradient(circle at 62% 28%, rgba(87,83,78,0.5) 0%, transparent 19%),
+                radial-gradient(circle at 70% 70%, rgba(41,37,36,0.55) 0%, transparent 22%),
+                radial-gradient(circle at 32% 28%, #d6d3d1 0%, #a8a29e 32%, #78716c 62%, #44403c 88%, #1c1917 100%);
+            box-shadow:
+                0 0 24px rgba(168, 162, 158, 0.25),
+                inset -14px -10px 22px rgba(0, 0, 0, 0.72),
+                inset 5px 5px 12px rgba(255, 255, 255, 0.25);
+        }
+
+        /* --- 2. الزهرة (Venus) --- */
+        .planet-venus {
+            width: 96px;
+            height: 96px;
+            background:
+                linear-gradient(155deg, rgba(254,249,195,0.4) 0%, rgba(217,119,6,0.3) 22%, rgba(253,230,138,0.45) 45%, rgba(180,83,9,0.4) 68%, rgba(245,158,11,0.3) 85%, rgba(120,53,15,0.6) 100%),
+                radial-gradient(circle at 30% 25%, #fef9c3 0%, #fcd34d 28%, #d97706 62%, #78350f 92%, #291205 100%);
+            box-shadow:
+                0 0 42px rgba(245, 158, 11, 0.45),
+                inset -16px -12px 26px rgba(69, 26, 3, 0.65),
+                inset 8px 6px 18px rgba(254, 249, 195, 0.5);
+        }
+
+        /* --- 3. الأرض (Earth) --- */
+        .planet-earth {
+            width: 108px;
+            height: 108px;
+            background: radial-gradient(circle at 30% 28%, #38bdf8 0%, #0284c7 38%, #1d4ed8 68%, #0f172a 100%);
+            box-shadow:
+                0 0 45px rgba(56, 189, 248, 0.55),
+                0 0 18px rgba(125, 211, 252, 0.45),
+                inset -18px -12px 28px rgba(2, 6, 23, 0.72),
+                inset 6px 6px 16px rgba(186, 230, 253, 0.55);
+        }
+
+        .earth-clouds {
+            position: absolute;
+            inset: -10%;
+            border-radius: 50%;
+            background:
+                radial-gradient(ellipse at 25% 30%, rgba(255,255,255,0.55) 0%, transparent 32%),
+                radial-gradient(ellipse at 68% 48%, rgba(255,255,255,0.45) 0%, transparent 28%),
+                radial-gradient(ellipse at 42% 76%, rgba(255,255,255,0.5) 0%, transparent 30%);
+            filter: blur(2.5px);
+            z-index: 4;
+            animation: driftClouds 26s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes driftClouds {
+            0% { transform: translateX(-8%); }
+            50% { transform: translateX(8%); }
+            100% { transform: translateX(-8%); }
+        }
+
+        /* --- 4. المريخ (Mars) --- */
+        .planet-mars {
+            width: 92px;
+            height: 92px;
+            background:
+                radial-gradient(ellipse at 50% 6%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.2) 10%, transparent 18%),
+                radial-gradient(circle at 62% 55%, rgba(124,45,18,0.65) 0%, transparent 28%),
+                radial-gradient(circle at 28% 68%, rgba(154,52,18,0.55) 0%, transparent 24%),
+                radial-gradient(circle at 30% 28%, #fdba74 0%, #ea580c 38%, #c2410c 62%, #7c2d12 86%, #2a0a02 100%);
+            box-shadow:
+                0 0 34px rgba(234, 88, 12, 0.42),
+                inset -16px -12px 24px rgba(42, 10, 2, 0.72),
+                inset 6px 5px 14px rgba(254, 215, 170, 0.35);
+        }
+
+        /* --- 5. المشتري (Jupiter) --- */
+        .planet-jupiter {
+            width: 132px;
+            height: 132px;
+            background:
+                linear-gradient(172deg,
+                    #7c5339 0%,
+                    #d6b394 11%,
+                    #a6633c 21%,
+                    #eddcc7 31%,
+                    #b5734b 43%,
+                    #e2c6a6 52%,
+                    #935030 62%,
+                    #cbb093 74%,
+                    #7e4a32 85%,
+                    #5c3624 100%);
+            box-shadow:
+                0 0 42px rgba(214, 179, 148, 0.32),
+                inset -24px -14px 36px rgba(15, 8, 4, 0.78),
+                inset 10px 6px 20px rgba(255, 243, 224, 0.32);
+        }
+
+        .jupiter-spot {
+            position: absolute;
+            width: 30px;
+            height: 17px;
+            border-radius: 50%;
+            top: 59%;
+            left: 24%;
+            background: radial-gradient(ellipse at center, #f97316 0%, #c2410c 45%, #7c2d12 82%, transparent 100%);
+            box-shadow: inset 0 0 5px rgba(254, 215, 170, 0.5), 0 0 6px rgba(124, 45, 18, 0.6);
+            transform: rotate(-8deg);
+            z-index: 3;
+        }
+
+        /* --- 6. زحل (Saturn) بنظام حلقات أمامي وخلفي --- */
+        .saturn-container {
+            position: relative;
+            width: 196px;
+            height: 118px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .planet-saturn {
+            width: 98px;
+            height: 98px;
+            background:
+                linear-gradient(168deg,
+                    #8c744c 0%,
+                    #e8d5a8 18%,
+                    #c2a36e 34%,
+                    #f5e8c8 50%,
+                    #b08f5b 68%,
+                    #d9c391 82%,
+                    #6b5535 100%);
+            box-shadow:
+                0 0 38px rgba(234, 197, 130, 0.35),
+                inset -18px -12px 26px rgba(28, 19, 8, 0.72),
+                inset 8px 6px 14px rgba(254, 249, 195, 0.35);
+            z-index: 2;
+        }
+
+        .saturn-ring-back,
+        .saturn-ring-front {
+            position: absolute;
+            width: 190px;
+            height: 54px;
+            border-radius: 50%;
+            transform: rotate(-18deg);
+            pointer-events: none;
+            background: radial-gradient(ellipse at center,
+                transparent 36%,
+                rgba(194, 163, 110, 0.25) 39%,
+                rgba(245, 232, 200, 0.85) 45%,
+                rgba(217, 195, 145, 0.55) 52%,
+                rgba(20, 15, 10, 0.15) 55%,
+                rgba(232, 213, 168, 0.78) 60%,
+                rgba(180, 145, 92, 0.45) 66%,
+                transparent 71%);
+        }
+
+        .saturn-ring-back {
+            z-index: 1;
+            clip-path: inset(0 0 50% 0);
+        }
+
+        .saturn-ring-front {
+            z-index: 6;
+            clip-path: inset(50% 0 0 0);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        /* --- 7. أورانوس (Uranus) --- */
+        .uranus-container {
+            position: relative;
+            width: 146px;
+            height: 108px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .planet-uranus {
+            width: 94px;
+            height: 94px;
+            background: radial-gradient(circle at 30% 26%, #ecfeff 0%, #67e8f9 26%, #06b6d4 58%, #155e75 86%, #083344 100%);
+            box-shadow:
+                0 0 38px rgba(34, 211, 238, 0.45),
+                inset -16px -10px 26px rgba(8, 51, 68, 0.68),
+                inset 8px 6px 16px rgba(236, 254, 255, 0.45);
+            z-index: 2;
+        }
+
+        .uranus-ring {
+            position: absolute;
+            width: 142px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba(165, 243, 252, 0.38);
+            transform: rotate(22deg);
+            z-index: 1;
+            pointer-events: none;
+            box-shadow: 0 0 8px rgba(103, 232, 249, 0.25);
+        }
+
+        /* --- 8. نبتون (Neptune) --- */
+        .planet-neptune {
+            width: 96px;
+            height: 96px;
+            background:
+                linear-gradient(162deg, rgba(191,219,254,0.18) 0%, transparent 25%, rgba(147,197,253,0.22) 38%, transparent 52%, rgba(96,165,250,0.15) 68%, transparent 82%),
+                radial-gradient(circle at 30% 28%, #60a5fa 0%, #2563eb 36%, #1d4ed8 58%, #1e1b4b 88%, #090720 100%);
+            box-shadow:
+                0 0 42px rgba(59, 130, 246, 0.48),
+                inset -18px -12px 26px rgba(9, 7, 32, 0.78),
+                inset 6px 5px 14px rgba(147, 197, 253, 0.4);
+        }
+
+        /* تلميح المسار المضيء المتقطع */
+        .flight-path-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #03050a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- كانفاس النجوم -->
+    <canvas id="starfieldCanvas"></canvas>
+
+    <!-- سحب السديم الكوني -->
+    <div class="nebula bg-indigo-700 w-80 h-80 sm:w-[28rem] sm:h-[28rem] -top-10 -right-24"></div>
+    <div class="nebula bg-violet-700 w-72 h-72 sm:w-96 sm:h-96 top-1/3 -left-24" style="animation-delay: -6s;"></div>
+    <div class="nebula bg-pink-700 w-72 h-72 sm:w-96 sm:h-96 bottom-10 right-1/4" style="animation-delay: -11s;"></div>
+
+    <!-- شهب -->
+    <div class="shooting-star" style="top: 8%; right: 18%; animation-delay: 1.5s;"></div>
+    <div class="shooting-star" style="top: 32%; right: 4%; animation-delay: 4.8s;"></div>
+    <div class="shooting-star" style="top: 62%; right: 25%; animation-delay: 6.2s;"></div>
+
+    <!-- زر التحكم العائم في الصوت (متاح دائماً) -->
+    <button 
+        id="audioToggleBtn"
+        type="button"
+        aria-label="تشغيل أو إيقاف الموسيقى"
+        class="fixed top-4 left-4 z-40 glass-card px-3.5 py-2 rounded-full flex items-center gap-2.5 text-xs font-semibold text-slate-200 hover:text-white hover:border-pink-400/50 transition-all cursor-pointer active:scale-95"
+    >
+        <div id="eqVisualizer" class="eq-bars">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+        </div>
+        <span id="audioLabel">تشغيل الصوت</span>
+    </button>
+
+    <!-- =======================================================
+         1. شاشة الدخول (Entry / Login Gate)
+         ======================================================= -->
+    <section id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-md rounded-3xl p-8 text-center relative overflow-hidden">
+            <!-- شارة علوية -->
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 flex items-center justify-center shadow-xl shadow-pink-500/30 floating">
+                <span class="text-3xl">🚀</span>
+            </div>
+
+            <h1 class="text-3xl font-black mb-2 bg-gradient-to-r from-pink-200 via-purple-100 to-indigo-200 bg-clip-text text-transparent">
+                رحلتنا بين النجوم والكواكب
+            </h1>
+            <p class="text-slate-300 text-sm mb-7 leading-relaxed">
+                بوابة خاصة ليكي إنتِ وبس.. اكتبي اسم الكوكب اللي نفسك نروحه وكلمة السر عشان نبدأ رحلتنا وسط النجوم ✨
+            </p>
+
+            <form id="loginForm" class="space-y-4 text-right">
+                <div>
+                    <label for="planetInput" class="block text-xs font-semibold text-pink-200 mb-2 mr-1">
+                        اسم الكوكب اللي عايزة تروحيه
+                    </label>
+                    <input 
+                        type="text" 
+                        id="planetInput" 
+                        required
+                        placeholder="مثلاً: القمر، الزهرة، زحل..."
+                        class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-400/70 focus:border-pink-400/70 transition-all text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label for="passwordInput" class="block text-xs font-semibold text-pink-200 mb-2 mr-1">
+                        كلمة السر
+                    </label>
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        required
+                        placeholder="اكتبي كلمة السر هنا..."
+                        class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-400/70 focus:border-pink-400/70 transition-all text-sm"
+                    >
+                </div>
+
+                <!-- رسالة الخطأ اللطيفة -->
+                <div id="errorMessage" class="hidden text-center text-xs text-pink-200 bg-pink-500/15 border border-pink-400/35 rounded-2xl py-2.5 px-3">
+                    همسة صغيرة: كلمة السر هي كلمة من 4 حروف بنقولها لبعض دايماً ❤️
+                </div>
+
+                <button 
+                    type="submit"
+                    class="w-full py-3.5 mt-2 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 hover:from-pink-400 hover:to-indigo-400 text-white font-bold text-base shadow-lg shadow-pink-500/30 transform active:scale-95 transition-all cursor-pointer"
+                >
+                    ابدئي الرحلة 🌌
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- =======================================================
+         2. شاشة الرحلة الرئيسية (Main Space Journey)
+         ======================================================= -->
+    <main id="spaceScreen" class="hidden relative z-10 min-h-screen pb-24">
+        <!-- شريط علوي أنيق -->
+        <header class="sticky top-0 z-30 glass-card border-x-0 border-t-0 rounded-b-3xl px-4 py-3.5 mb-12 max-w-3xl mx-auto">
+            <div class="flex items-center justify-between pl-28 sm:pl-32">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">✨</span>
+                    <div>
+                        <h2 id="welcomeDestination" class="text-xs sm:text-sm font-bold text-pink-200">
+                            أهلاً بيكي في مجرتنا
+                        </h2>
+                        <p id="progressText" class="text-[11px] text-slate-300">
+                            فتحتي 0 من 9 رسائل حب ❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- حاوية المجرة والمسار المتعرج -->
+        <div id="galaxyContainer" class="max-w-2xl mx-auto px-4 relative">
+            <!-- مسار الطيران المتقطع (SVG) يتم رسمه ديناميكياً بدقة بين الكواكب -->
+            <svg id="flightPathSvg" class="flight-path-svg"></svg>
+
+            <!-- القمر في الأعلى بالمنتصف -->
+            <div class="flex flex-col items-center mb-16 relative z-10">
+                <div 
+                    id="anchor-moon"
+                    onclick="openModal('moon')" 
+                    onmouseenter="playHoverChime()"
+                    class="planet-interactive floating"
+                >
+                    <div class="planet-sphere planet-moon">
+                        <!-- فوهات القمر الدقيقة بـ SVG -->
+                        <svg viewBox="0 0 150 150" class="w-full h-full absolute inset-0 opacity-45 pointer-events-none">
+                            <circle cx="42" cy="48" r="14" fill="#64748b" />
+                            <circle cx="44" cy="50" r="11" fill="#94a3b8" />
+                            <circle cx="102" cy="94" r="18" fill="#475569" />
+                            <circle cx="105" cy="96" r="14" fill="#64748b" />
+                            <circle cx="84" cy="36" r="8" fill="#64748b" />
+                            <circle cx="52" cy="108" r="9" fill="#475569" />
+                            <circle cx="112" cy="52" r="6" fill="#64748b" />
+                            <circle cx="68" cy="72" r="5" fill="#64748b" />
+                        </svg>
+                        <div class="terminator"></div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center glass-card px-5 py-2.5 rounded-2xl">
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-amber-300/20 text-amber-200 font-bold">البداية</span>
+                        <h3 class="text-lg font-bold text-amber-100">القمر</h3>
+                        <span id="badge-moon" class="hidden text-[10px] bg-pink-500/30 text-pink-200 border border-pink-400/40 px-2 py-0.5 rounded-full">✓</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 mt-0.5">اضغطي لفتح الرسالة الأساسية ✨</p>
+                </div>
+            </div>
+
+            <!-- مسار الكواكب الثمانية يمين وشمال بالترتيب -->
+            <div id="planetsPath" class="flex flex-col gap-16 sm:gap-20 relative z-10"></div>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer class="text-center mt-24 px-4">
+            <p class="text-xs text-slate-400 leading-relaxed">
+                صُممت بكل حب مخصوص عشانك ❤️ — كل كوكب ونجمة هنا بتفكرني بيكي
+            </p>
+            <button 
+                id="lockBtn"
+                class="mt-4 px-4 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs text-slate-300 transition-all cursor-pointer"
+            >
+                إعادة الرحلة من البداية 🔒
+            </button>
+        </footer>
+    </main>
+
+    <!-- =======================================================
+         3. نافذة الرسالة (Dark Space Glassmorphism Modal)
+         ======================================================= -->
+    <div id="messageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-opacity duration-300">
+        <div id="modalCard" class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 text-center relative transform transition-all duration-300 scale-95 opacity-0">
+            
+            <!-- معاينة واقعية مصغرة للكوكب -->
+            <div id="modalPlanetPreview" class="flex justify-center mb-4"></div>
+
+            <!-- اسم الكوكب والعنوان -->
+            <span id="modalPlanetName" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-pink-200 mb-2"></span>
+            <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug"></h3>
+
+            <!-- نص رسالة الحب -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-6 max-h-60 overflow-y-auto text-right sm:text-center">
+                <p id="modalMessage" class="text-slate-100 text-sm sm:text-base leading-loose whitespace-pre-line"></p>
+            </div>
+
+            <!-- زر الإغلاق -->
+            <button 
+                onclick="closeModal()"
+                class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 hover:from-pink-400 hover:to-indigo-400 text-white font-bold text-sm shadow-lg shadow-pink-500/25 active:scale-95 transition-all cursor-pointer"
+            >
+                رجوع للمجرة ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =================================================================
+         * هنا تقدر تعدّل كل رسائل الحب بسهولة!
+         * =================================================================
+         */
+        const SPACE_MESSAGES = {
+            moon: {
+                id: 'moon',
+                order: '0',
+                name: 'القمر — الرسالة الأساسية',
+                title: 'أنتِ قمري اللي منوّر دنيتي 🌙',
+                message: 'لو فضلت أكتب عن حبي ليكي طول عمري، الكلام مش هيكفي. زي ما القمر بينوّر عتمة الليل، أنتِ دخلتي حياتي ونوّرتي كل تفصيلة فيها. شكراً لوجودك، لضحكتك، ولإنك دايماً بتخليني أحب الدنيا أكتر بيكي. بحبك فوق ما تتخيلي ❤️'
+            },
+            planets: [
+                {
+                    id: 'mercury',
+                    order: '1',
+                    name: 'عطارد',
+                    title: 'أقرب كوكب للشمس.. وأنتِ أقرب حد لقلبي',
+                    message: 'عطارد هو أقرب كوكب للشمس، وأنتِ أقرب إنسانة لروحي وقلبي. مهما كان يومي زحمة أو تعب، مجرد إني أتكلم معاكي بحس إن كل حاجة بقت هادية ومرتاحة. أنتِ الأمان بتاعي.'
+                },
+                {
+                    id: 'venus',
+                    order: '2',
+                    name: 'الزهرة',
+                    title: 'كوكب الحب والجمال.. زيك بالظبط',
+                    message: 'الزهرة معروف إنه ألمع كوكب في السما وكوكب الجمال، وبصراحة أنتِ الوحيدة اللي تنافسيه في جمالك ورقتك. ضحكتك لوحدها قادرة تغيّر مودي وتخليني مبسوط طول اليوم.'
+                },
+                {
+                    id: 'earth',
+                    order: '3',
+                    name: 'الأرض',
+                    title: 'أنتِ وطني ومكاني الآمن 🌍',
+                    message: 'الناس بتقول إن الأرض هي الكوكب الوحيد اللي ينفع نعيش عليه، بس بالنسبة ليا "أنتِ" كوكبي ووطني الحقيقي. أي مكان بتكوني فيه معايا هو بالنسبة ليا أحلى مكان في الكون كله.'
+                },
+                {
+                    id: 'mars',
+                    order: '4',
+                    name: 'المريخ',
+                    title: 'شغفنا وحماسنا لكل يوم جديد 🔥',
+                    message: 'المريخ لونه أحمر زي الشغف والحب اللي جوايا ليكي. بحب طاقتنا سوا، هزارنا، وحتى خناقاتنا الصغيرة اللي بتخلص بضحك في الآخر. كل يوم معاكي مغامرة حلوة مش عايزها تخلص.'
+                },
+                {
+                    id: 'jupiter',
+                    order: '5',
+                    name: 'المشتري',
+                    title: 'أكبر كوكب في المجرة.. وحبي ليكي أكبر منه',
+                    message: 'المشتري هو أضخم كوكب في المجموعة الشمسية، ومع ذلك حبك في قلبي أكبر بكتير من حجمه. لو جمعت كل النجوم والكواكب عشان أوصفلك مكانتك عندي، برضه مش هكفي.'
+                },
+                {
+                    id: 'saturn',
+                    order: '6',
+                    name: 'زحل',
+                    title: 'حلقاتك اللي محاوطة قلبي ✨',
+                    message: 'زي ما زحل مميز بحلقاته اللي بتلف حواليه ومخلّياه أجمل كوكب، أنتِ محاوطة حياتي بكل تفاصيلك الحلوة واهتمامك بيا. وجودك هو التاج اللي محلي أيامي.'
+                },
+                {
+                    id: 'uranus',
+                    order: '7',
+                    name: 'أورانوس',
+                    title: 'هدوءك اللي بيريّح بالي 💎',
+                    message: 'لون أورانوس الهادي بيفكرني بصفاء قلبك وهدوء صوتك لما بتطمنيني. معاكي بحس إن الدنيا لسه بخير وإن فيه ناس قلبها نقي وحقيقي زيك.'
+                },
+                {
+                    id: 'neptune',
+                    order: '8',
+                    name: 'نبتون',
+                    title: 'لو لفيت الكون كله.. هختارك أنتِ 💙',
+                    message: 'حتى لو سافرنا لأبعد كوكب زي نبتون، هفضل أختارك أنتِ في كل مرة وفي كل حياة. شكراً إنك في حياتي، وإن شاء الله نفضل سوا ونبني ذكريات ملهاش نهاية. بحبك أوي ❤️'
+                }
+            ]
+        };
+
+        /**
+         * =================================================================
+         * مولد الموسيقى الفضائية الرومانسية (Web Audio API)
+         * بدون أي روابط MP3 خارجية!
+         * =================================================================
+         */
+        let audioCtx = null;
+        let masterGain = null;
+        let isMusicPlaying = false;
+        let chordInterval = null;
+        let chordIndex = 0;
+
+        // تتابعات وترية حالمة ورومانسية (CMaj9 -> Am9 -> FMaj9 -> G6)
+        const DREAMY_CHORDS = [
+            [130.81, 164.81, 196.00, 246.94, 293.66], // Cmaj9
+            [110.00, 130.81, 164.81, 196.00, 246.94], // Am9
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [196.00, 246.94, 293.66, 329.63, 392.00]  // G6
+        ];
+
+        function initAudioEngine() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.0;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playPadChord(frequencies) {
+            if (!audioCtx || !masterGain) return;
+            const now = audioCtx.currentTime;
+            const duration = 6.2;
+
+            frequencies.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                // موجة دافئة ناعمة
+                osc.type = idx === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // فلتر ترددات منخفضة لإحساس فضائي حالم
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(520, now);
+                filter.frequency.exponentialRampToValueAtTime(880, now + 2.5);
+                filter.frequency.exponentialRampToValueAtTime(420, now + duration);
+
+                // دخول وخروج تدريجي ناعم جداً
+                const peak = idx === 0 ? 0.14 : 0.045;
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(peak, now + 1.8);
+                gain.gain.linearRampToValueAtTime(peak * 0.8, now + duration - 1.8);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.2);
+            });
+
+            // نغمة رنين ناعمة (Cosmic Chime) فوق الوتر
+            const chimeFreq = frequencies[frequencies.length - 1] * 2;
+            const chimeOsc = audioCtx.createOscillator();
+            const chimeGain = audioCtx.createGain();
+            chimeOsc.type = 'sine';
+            chimeOsc.frequency.setValueAtTime(chimeFreq, now + 1.2);
+            chimeGain.gain.setValueAtTime(0.0001, now + 1.2);
+            chimeGain.gain.linearRampToValueAtTime(0.035, now + 1.35);
+            chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+
+            chimeOsc.connect(chimeGain);
+            chimeGain.connect(masterGain);
+            chimeOsc.start(now + 1.2);
+            chimeOsc.stop(now + 4.3);
+        }
+
+        function startAmbientMusic() {
+            initAudioEngine();
+            if (isMusicPlaying) return;
+
+            isMusicPlaying = true;
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.75, audioCtx.currentTime + 1.5);
+
+            playPadChord(DREAMY_CHORDS[chordIndex]);
+            chordInterval = setInterval(() => {
+                chordIndex = (chordIndex + 1) % DREAMY_CHORDS.length;
+                playPadChord(DREAMY_CHORDS[chordIndex]);
+            }, 5600);
+
+            updateAudioUI();
+        }
+
+        function stopAmbientMusic() {
+            if (!audioCtx || !isMusicPlaying) return;
+            isMusicPlaying = false;
+            clearInterval(chordInterval);
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+            updateAudioUI();
+        }
+
+        function updateAudioUI() {
+            const eq = document.getElementById('eqVisualizer');
+            const label = document.getElementById('audioLabel');
+            if (isMusicPlaying) {
+                eq.classList.add('is-playing');
+                label.textContent = 'الصوت شغال';
+            } else {
+                eq.classList.remove('is-playing');
+                label.textContent = 'تشغيل الصوت';
+            }
+        }
+
+        // مؤثر صوتي سحري عند فتح كوكب
+        function playMagicChime() {
+            try {
+                initAudioEngine();
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+                notes.forEach((n, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(n, now + i * 0.065);
+                    g.gain.setValueAtTime(0.0001, now + i * 0.065);
+                    g.gain.linearRampToValueAtTime(0.06, now + i * 0.065 + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + 1.1);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(now + i * 0.065);
+                    osc.stop(now + i * 0.065 + 1.15);
+                });
+            } catch (err) {
+                // تجاهل في حال منع المتصفح الصوت
+            }
+        }
+
+        // مؤثر لطيف جداً عند تمرير الماوس على كوكب
+        function playHoverChime() {
+            if (!audioCtx || audioCtx.state !== 'running' || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.015, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+        }
+
+        document.getElementById('audioToggleBtn').addEventListener('click', () => {
+            if (isMusicPlaying) {
+                stopAmbientMusic();
+            } else {
+                startAmbientMusic();
+            }
+        });
+
+        /**
+         * =================================================================
+         * كانفاس النجوم الواقعي متعدد الطبقات
+         * =================================================================
+         */
+        let stars = [];
+        function initStarfield() {
+            const canvas = document.getElementById('starfieldCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const count = canvas.width < 640 ? 130 : 240;
+                stars = Array.from({ length: count }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random() * 0.8 + 0.2,
+                    speed: Math.random() * 0.018 + 0.005,
+                    phase: Math.random() * Math.PI * 2,
+                    tint: Math.random() > 0.78 ? '#bfdbfe' : (Math.random() > 0.5 ? '#fde68a' : '#ffffff')
+                }));
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const s of stars) {
+                    s.phase += s.speed;
+                    const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.tint;
+                    ctx.globalAlpha = a;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /**
+         * =================================================================
+         * توليد HTML الخاص بكل كوكب واقعي
+         * =================================================================
+         */
+        function getPlanetVisualHtml(planetId, scaleClass = '') {
+            switch (planetId) {
+                case 'moon':
+                    return `
+                        <div class="planet-sphere planet-moon ${scaleClass}">
+                            <svg viewBox="0 0 150 150" class="w-full h-full absolute inset-0 opacity-45 pointer-events-none">
+                                <circle cx="42" cy="48" r="14" fill="#64748b" />
+                                <circle cx="44" cy="50" r="11" fill="#94a3b8" />
+                                <circle cx="102" cy="94" r="18" fill="#475569" />
+                                <circle cx="105" cy="96" r="14" fill="#64748b" />
+                                <circle cx="84" cy="36" r="8" fill="#64748b" />
+                                <circle cx="52" cy="108" r="9" fill="#475569" />
+                            </svg>
+                            <div class="terminator"></div>
+                        </div>`;
+                case 'mercury':
+                    return `<div class="planet-sphere planet-mercury ${scaleClass}"><div class="terminator"></div></div>`;
+                case 'venus':
+                    return `<div class="planet-sphere planet-venus ${scaleClass}"><div class="terminator"></div></div>`;
+                case 'earth':
+                    return `
+                        <div class="planet-sphere planet-earth ${scaleClass}">
+                            <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0 pointer-events-none" style="z-index:2;">
+                                <path d="M18,32 C28,22 46,24 52,36 C56,45 48,54 44,62 C38,72 48,86 38,94 C26,90 22,74 16,60 C12,50 10,40 18,32 Z" fill="#16a34a" opacity="0.88" />
+                                <path d="M68,26 C82,22 96,32 102,46 C106,58 96,68 92,80 C88,92 74,98 68,88 C64,78 72,66 66,54 C62,44 58,30 68,26 Z" fill="#15803d" opacity="0.85" />
+                                <path d="M74,40 C82,36 90,42 92,50 C88,56 78,56 74,50 Z" fill="#a16207" opacity="0.55" />
+                            </svg>
+                            <div class="earth-clouds"></div>
+                            <div class="terminator"></div>
+                        </div>`;
+                case 'mars':
+                    return `<div class="planet-sphere planet-mars ${scaleClass}"><div class="terminator"></div></div>`;
+                case 'jupiter':
+                    return `
+                        <div class="planet-sphere planet-jupiter ${scaleClass}">
+                            <div class="jupiter-spot"></div>
+                            <div class="terminator"></div>
+                        </div>`;
+                case 'saturn':
+                    return `
+                        <div class="saturn-container ${scaleClass}">
+                            <div class="saturn-ring-back"></div>
+                            <div class="planet-sphere planet-saturn"><div class="terminator"></div></div>
+                            <div class="saturn-ring-front"></div>
+                        </div>`;
+                case 'uranus':
+                    return `
+                        <div class="uranus-container ${scaleClass}">
+                            <div class="uranus-ring"></div>
+                            <div class="planet-sphere planet-uranus"><div class="terminator"></div></div>
+                        </div>`;
+                case 'neptune':
+                    return `<div class="planet-sphere planet-neptune ${scaleClass}"><div class="terminator"></div></div>`;
+                default:
+                    return '';
+            }
+        }
+
+        /**
+         * بناء مسار الكواكب الثمانية يمين وشمال بالترتيب
+         */
+        const visitedItems = new Set();
+        const totalMessagesCount = 1 + SPACE_MESSAGES.planets.length;
+
+        function renderPlanets() {
+            const pathContainer = document.getElementById('planetsPath');
+            pathContainer.innerHTML = '';
+
+            SPACE_MESSAGES.planets.forEach((planet, index) => {
+                // التبديل يمين / شمال
+                const isRightSide = index % 2 === 0;
+                const alignClass = isRightSide ? 'justify-start sm:pr-6' : 'justify-end sm:pl-6';
+                const floatDelay = `${(index * 0.45).toFixed(2)}s`;
+
+                const row = document.createElement('div');
+                row.className = `flex w-full ${alignClass} items-center`;
+
+                row.innerHTML = `
+                    <div class="flex flex-col items-center text-center">
+                        <div 
+                            id="anchor-${planet.id}"
+                            class="planet-interactive floating" 
+                            style="animation-delay: ${floatDelay}"
+                            onclick="openModal('${planet.id}')"
+                            onmouseenter="playHoverChime()"
+                        >
+                            ${getPlanetVisualHtml(planet.id)}
+                        </div>
+                        <div class="mt-3 glass-card px-4 py-1.5 rounded-2xl">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <span class="text-[10px] w-5 h-5 rounded-full bg-white/15 text-pink-200 flex items-center justify-center font-bold">
+                                    ${planet.order}
+                                </span>
+                                <span class="text-sm sm:text-base font-bold text-white">${planet.name}</span>
+                                <span id="badge-${planet.id}" class="hidden text-[10px] bg-pink-500/30 text-pink-200 border border-pink-400/40 px-1.5 py-0.5 rounded-full">✓</span>
+                            </div>
+                            <p class="text-[10px] text-slate-300 mt-0.5">اضغطي لفتح الرسالة</p>
+                        </div>
+                    </div>
+                `;
+
+                pathContainer.appendChild(row);
+            });
+        }
+
+        /**
+         * رسم خط مسار الطيران المتعرج (SVG) بدقة بين القمر وكل الكواكب
+         */
+        function drawFlightPath() {
+            const container = document.getElementById('galaxyContainer');
+            const svg = document.getElementById('flightPathSvg');
+            if (!container || !svg || container.offsetParent === null) return;
+
+            const cRect = container.getBoundingClientRect();
+            const ids = ['moon', ...SPACE_MESSAGES.planets.map(p => p.id)];
+            const points = [];
+
+            ids.forEach(id => {
+                const el = document.getElementById(`anchor-${id}`);
+                if (!el) return;
+                const r = el.getBoundingClientRect();
+                points.push({
+                    x: (r.left + r.right) / 2 - cRect.left,
+                    y: (r.top + r.bottom) / 2 - cRect.top
+                });
+            });
+
+            if (points.length < 2) return;
+
+            svg.setAttribute('width', cRect.width);
+            svg.setAttribute('height', cRect.height);
+            svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
+
+            let d = `M ${points[0].x} ${points[0].y}`;
+            for (let i = 1; i < points.length; i++) {
+                const prev = points[i - 1];
+                const curr = points[i];
+                const midY = (prev.y + curr.y) / 2;
+                d += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
+            }
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.7" />
+                        <stop offset="50%" stop-color="#f472b6" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.7" />
+                    </linearGradient>
+                </defs>
+                <path d="${d}" fill="none" stroke="url(#pathGrad)" stroke-width="2.5" stroke-dasharray="8 10" stroke-linecap="round" />
+            `;
+        }
+
+        window.addEventListener('resize', () => {
+            setTimeout(drawFlightPath, 150);
+        });
+
+        /**
+         * شاشة الدخول والتحقق من كلمة السر
+         */
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const planetName = document.getElementById('planetInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim().toLowerCase();
+            const errorBox = document.getElementById('errorMessage');
+
+            if (password === 'بحبك' || password === 'b7bk') {
+                errorBox.classList.add('hidden');
+                
+                // تشغيل الموسيقى الفضائية الرومانسية بلطف عند الدخول
+                startAmbientMusic();
+                playMagicChime();
+
+                const destEl = document.getElementById('welcomeDestination');
+                destEl.textContent = planetName
+                    ? `رحلتنا المتجهة إلى: ${planetName} 🚀`
+                    : 'أهلاً بيكي في مجرتنا الخاصة ✨';
+
+                const loginScreen = document.getElementById('loginScreen');
+                const spaceScreen = document.getElementById('spaceScreen');
+
+                loginScreen.classList.add('warp-out');
+                setTimeout(() => {
+                    loginScreen.classList.add('hidden');
+                    spaceScreen.classList.remove('hidden');
+                    spaceScreen.classList.add('space-enter');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(drawFlightPath, 120);
+                }, 700);
+            } else {
+                errorBox.classList.remove('hidden');
+                const pwdInput = document.getElementById('passwordInput');
+                pwdInput.classList.add('border-pink-400');
+                setTimeout(() => pwdInput.classList.remove('border-pink-400'), 1400);
+            }
+        });
+
+        /**
+         * إعادة الرحلة من البداية
+         */
+        document.getElementById('lockBtn').addEventListener('click', function() {
+            const loginScreen = document.getElementById('loginScreen');
+            const spaceScreen = document.getElementById('spaceScreen');
+
+            spaceScreen.classList.add('hidden');
+            spaceScreen.classList.remove('space-enter');
+            loginScreen.classList.remove('hidden', 'warp-out');
+            document.getElementById('passwordInput').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /**
+         * فتح وإغلاق نافذة الرسالة (Modal)
+         */
+        function openModal(id) {
+            const itemData = id === 'moon'
+                ? SPACE_MESSAGES.moon
+                : SPACE_MESSAGES.planets.find(p => p.id === id);
+
+            if (!itemData) return;
+
+            playMagicChime();
+
+            document.getElementById('modalPlanetPreview').innerHTML = getPlanetVisualHtml(id, 'scale-75');
+            document.getElementById('modalPlanetName').textContent = itemData.name;
+            document.getElementById('modalTitle').textContent = itemData.title;
+            document.getElementById('modalMessage').textContent = itemData.message;
+
+            visitedItems.add(id);
+            const badge = document.getElementById(`badge-${id}`);
+            if (badge) badge.classList.remove('hidden');
+            document.getElementById('progressText').textContent = `فتحتي ${visitedItems.size} من ${totalMessagesCount} رسائل حب ❤️`;
+
+            const modal = document.getElementById('messageModal');
+            const card = document.getElementById('modalCard');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            requestAnimationFrame(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('messageModal');
+            const card = document.getElementById('modalCard');
+
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        document.getElementById('messageModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        window.onload = function() {
+            initStarfield();
+            renderPlanets();
+        };
+    </script>
+</body>
+</html>
